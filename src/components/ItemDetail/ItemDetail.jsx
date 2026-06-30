@@ -17,7 +17,7 @@ const ItemDetail = ({ id, name, price, image, description, stock, category }) =>
         <span className="item-detail-category">{category}</span>
         <h1 className="item-detail-name">{name}</h1>
         <p className="item-detail-description">{description}</p>
-        <p className="item-detail-price">${price.toLocaleString('es-AR')}</p>
+        <p className="item-detail-price">${(price ?? 0).toLocaleString('es-AR')}</p>
         <p className="item-detail-stock">Disponibles: {stock} unidades</p>
 
         {isInCart(id) ? (

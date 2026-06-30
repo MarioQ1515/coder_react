@@ -11,7 +11,7 @@ const CheckoutForm = () => {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
-  const [orderId, setOrderId] = useState(null)
+  const [orderId, setOrderId] = useState(() => sessionStorage.getItem('lastOrderId') || null)
   const [firebaseError, setFirebaseError] = useState('')
   const { cart, getTotalPrice, clearCart } = useCart()
   const navigate = useNavigate()
@@ -20,7 +20,7 @@ const CheckoutForm = () => {
     const e = {}
     if (!form.name.trim()) e.name = 'El nombre es obligatorio'
     if (!form.phone.trim()) e.phone = 'El teléfono es obligatorio'
-    if (!form.email.includes('@')) e.email = 'Email inválido'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Email inválido'
     if (form.email !== form.emailConfirm) e.emailConfirm = 'Los emails no coinciden'
     return e
   }
@@ -48,6 +48,7 @@ const CheckoutForm = () => {
         date: serverTimestamp(),
       }
       const docRef = await addDoc(collection(db, 'orders'), order)
+      sessionStorage.setItem('lastOrderId', docRef.id)
       setOrderId(docRef.id)
       clearCart()
     } catch (err) {
@@ -66,7 +67,7 @@ const CheckoutForm = () => {
         <p>Tu número de orden es:</p>
         <code className="order-id">{orderId}</code>
         <p className="order-note">Guardá este ID para hacer seguimiento de tu pedido. ¡En breve te contactamos!</p>
-        <button onClick={() => navigate('/')} className="btn-home">Volver al inicio</button>
+        <button onClick={() => { sessionStorage.removeItem('lastOrderId'); navigate('/') }} className="btn-home">Volver al inicio</button>
       </div>
     )
   }

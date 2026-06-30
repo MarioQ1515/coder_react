@@ -10,5 +10,10 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
+// Indica si Firebase tiene credenciales reales configuradas
+export const firebaseReady =
+  !!firebaseConfig.apiKey &&
+  !firebaseConfig.apiKey.startsWith('your_')
+
 const app = initializeApp(firebaseConfig)
 export const db = getFirestore(app)

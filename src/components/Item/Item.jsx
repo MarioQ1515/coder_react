@@ -8,7 +8,7 @@ const Item = ({ id, name, price, image, category }) => {
       <div className="item-info">
         <span className="item-category">{category}</span>
         <h3 className="item-name">{name}</h3>
-        <p className="item-price">${price.toLocaleString('es-AR')}</p>
+        <p className="item-price">${(price ?? 0).toLocaleString('es-AR')}</p>
         <Link to={`/item/${id}`} className="item-detail-btn">Ver detalle</Link>
       </div>
     </div>

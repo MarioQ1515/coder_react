@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import './ItemCount.css'
 
-const ItemCount = ({ stock, onAdd }) => {
+const ItemCount = ({ stock = 0, onAdd }) => {
   const [count, setCount] = useState(1)
 
   const decrement = () => setCount((prev) => Math.max(1, prev - 1))
   const increment = () => setCount((prev) => Math.min(stock, prev + 1))
 
-  if (stock === 0) return <p className="no-stock">Sin stock disponible</p>
+  if (stock <= 0) return <p className="no-stock">Sin stock disponible</p>
 
   return (
     <div className="item-count">
