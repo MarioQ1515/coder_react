@@ -1,0 +1,18 @@
+.item-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.section-title {
+  padding: 1rem 2rem 0;
+  font-size: 1.5rem;
+  color: #1b1b1b;
+  text-transform: capitalize;
+}
+
+.empty-msg {
+  padding: 3rem 2rem;
+  color: #888;
+  font-size: 1.1rem;
+}
